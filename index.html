@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff0f5">
+<title>إلى ريوني ♡</title>
+<style>
+:root{--pink:#d66f97;--deep:#a64d75;--pale:#fff0f5;--ink:#75465a}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at top,#fff 0,#fff0f5 55%,#f9dce8 100%);font-family:Tahoma,Arial,sans-serif;color:var(--ink);display:flex;align-items:center;justify-content:center;padding:22px}
+main{width:min(100%,520px);background:rgba(255,255,255,.88);border:1px solid #f4d4e1;border-radius:28px;padding:28px 22px;box-shadow:0 18px 55px rgba(166,77,117,.13);text-align:center;position:relative;overflow:hidden}
+main:before,main:after{content:"♡";position:absolute;color:#f6d4e1;font-size:76px;opacity:.65}
+main:before{top:5px;left:15px} main:after{bottom:0;right:15px}
+h1{font-size:clamp(30px,8vw,42px);color:var(--deep);margin:8px 0}
+h2{font-size:22px;color:var(--deep);margin:8px 0 14px}
+p{line-height:1.9}
+.sub{color:#a77b8b;font-size:14px}
+.heart{font-size:46px;margin:14px}
+button{border:0;border-radius:999px;padding:14px 20px;font-size:16px;font-weight:bold;cursor:pointer;background:var(--pink);color:white;box-shadow:0 7px 18px rgba(214,111,151,.24);font-family:inherit}
+button.secondary{background:#f8e3eb;color:var(--deep);box-shadow:none}
+button:disabled{opacity:.35;cursor:not-allowed}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.progress-wrap{background:#f7e1e9;border-radius:99px;height:9px;overflow:hidden;margin:16px 0 8px}
+#progress{height:100%;width:0;background:var(--pink);transition:width .25s}
+.counter{font-size:13px;color:#a77b8b}
+.card{background:#fff7fa;border:1px dashed #e8a9c1;border-radius:22px;padding:30px 18px;margin:18px 0;min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.number{font-size:13px;color:#bd7895;margin-bottom:14px}
+.reason{font-size:24px;line-height:1.8;color:var(--deep);font-weight:bold}
+.hidden{display:none}
+.footer{font-size:12px;color:#bd91a3;margin-top:24px}
+</style>
+</head>
+<body>
+<main>
+  <section id="welcome">
+    <div class="heart">💌</div>
+    <h1>إلى ريوني</h1>
+    <h2>عيد ميلاد سعيد يا حبيبي ♡</h2>
+    <p>عندي لك 100 سبب يخليك تعرف قد إيش أنت مميز عندي…<br>وكل سبب طالع من قلبي لقلبك.</p>
+    <button onclick="start()">افتح هديتك يا ريوني 💗</button>
+  </section>
+  <section id="gift" class="hidden">
+    <div class="sub">100 سبب أحبك فيها يا ريوني</div>
+    <div class="progress-wrap"><div id="progress"></div></div>
+    <div class="counter" id="counter">السبب 1 من 100</div>
+    <div class="card">
+      <div class="number" id="num">السبب رقم 1</div>
+      <div class="heart">💌</div>
+      <div class="reason" id="reason"></div>
+      <p class="sub">من قلبي لقلبك يا ريوني ♡</p>
+    </div>
+    <div class="row">
+      <button class="secondary" id="prev" onclick="move(-1)">السابق</button>
+      <button id="next" onclick="move(1)">السبب اللي بعده 💗</button>
+    </div>
+  </section>
+  <section id="ending" class="hidden">
+    <div class="heart">🎂💗🎀</div>
+    <h1>يا بعد قلبي</h1>
+    <h2>خلصت الأسباب المية!</h2>
+    <p>إذا خلصت المية سبب لا تحسب إن الحب خلص معها. هذي بس مية سبب من أسباب كثيرة ما تخلص، وأنت من كثر ما إنك شخص عسل كل يوم تخليني أكتشف فيك سبب جديد يخليني أحبك أكثر وأتأكد إني اخترت صح. كل عام وأنت حبيبي وكل عام وأنت أجمل أشيائي. أحبك موت.</p>
+    <button onclick="restart()">اقرأ الأسباب من جديد 💌</button>
+  </section>
+  <div class="footer">صُنعت بكل الحب لريوني ♡</div>
+</main>
+<script>
+const reasons = ["لأنك أنت ريان.", "لأنك أجمل شخص دخل حياتي.", "لأن ضحكتك تسعد قلبي.", "لأن صوتك يطمنّي.", "لأن سوالفك ما أمل منها.", "لأنك تخليني أبتسم من دون ما أحس.", "لأن اسمك لحاله يسعدني.", "لأنك غير عن كل الناس.", "لأن وجودك بحياتي نعمة.", "لأنك ريوني حبيبي.", "لأنك أول شخص ودي أحكي له عن يومي.", "لأنك تخليني أشتاق لك حتى بعد ما أكلمك.", "لأن تفاصيلك الصغيرة تعني لي كثير.", "لأنك تقدر تحلّي يومي بكلمة.", "لأنك الشخص اللي أحب أدلعه.", "لأنك تستاهل كل الحب.", "لأن ضحكتك من الأشياء المفضلة عندي.", "لأنك تخطر على بالي فجأة وأبتسم.", "لأنك أحلى من كل الأشياء الحلوة.", "لأنك أنت الشيء اللي ما أبي أخسره.", "لأنك تخليني أحس إن الدنيا بخير.", "لأن كلامك له شعور مختلف.", "لأنك شخص مميز بعيوني.", "لأنك تخليني أحب الأغاني الرومانسية.", "لأن كل أغنية حلوة تذكرني فيك.", "لأنك الشخص اللي أتمنى أشوفه مبسوط دايم.", "لأنك تخليني أنتظر رسائلك.", "لأن حتى أبسط سوالفك أحبها.", "لأنك تستاهل أحلى أقدار الدنيا.", "لأنك أقرب شخص لقلبي.", "لأنك تخليني أضحك من قلبي.", "لأنك حبيبي المفضل.", "لأنك تخليني أفتخر فيك.", "لأنك شخص أتمنى أشوفه يحقق كل أحلامه.", "لأنك حلو بكل حالاتك.", "لأنك تخليني أتحمس أحكي لك كل شيء.", "لأنك من أحلى تفاصيل أيامي.", "لأنك تستاهل الدلع كله.", "لأنك الشخص اللي ودي أحتفل فيه كل يوم.", "لأنك ريان وبس.", "لأن وجودك يفرق معي.", "لأنك تخليني أحس إن المسافات ما تغيّر المحبة.", "لأنك أول شخص أبي أعايده وآخر شخص أبي أنسى يومه.", "لأنك تستاهل ألف رسالة حب.", "لأنك تخليني أبتسم وأنا أطالع محادثتنا.", "لأنك أجمل إشعار ممكن يوصلني.", "لأنك حتى بغيابك حاضر ببالي.", "لأنك الشخص اللي ودي أشاركه لحظاتي الحلوة.", "لأنك تخليني أحب الأيام أكثر.", "لأنك أغلى من إن الكلام يوصفك.", "لأنك حنون بطريقتك.", "لأنك لك أسلوب ما يشبه أحد.", "لأنك تخليني أفرح من أبسط الأشياء.", "لأنك تستاهل أحد يحبك بكل تفاصيلك.", "لأنك الشخص اللي ودي أشوفه كل ما اشتقت.", "لأنك تخليني أتمنى الوقت يوقف وإحنا نسولف.", "لأنك أجمل شخص أقدر أقول له أحبك.", "لأنك تخليني أحس إن عندي شخص مميز بحياتي.", "لأنك حلو حتى وأنت معصب.", "لأنك تستاهل كل الأشياء اللي تتمناها.", "لأنك الشخص اللي ودي أسمع صوته كل يوم.", "لأنك تخليني أضحك على أشياء ما تضحكني إلا معك.", "لأنك عندي غير عن الكل.", "لأنك تخليني أحس بالشوق بطريقة حلوة.", "لأنك أحلى ريان بالدنيا.", "لأنك الشخص اللي ودي أشاركه ذكرياتي.", "لأنك تخليني أحب كلمة حبيبي.", "لأنك تخليني أتخيل أيام حلوة قدام.", "لأنك تستاهل أكون فخورة فيك دايم.", "لأنك من الناس اللي وجودهم ما يتعوّض.", "لأنك تخليني أبتسم لمجرد إني أتذكرك.", "لأنك أحب شخص أقول له تفاصيل يومي.", "لأنك تخليني أتمنى أكون جنبك بكل مناسبة.", "لأنك تستاهل كل بوسة وكل حضن وكل دلع.", "لأنك الشخص اللي ودي أعطيه العالم كله.", "لأنك حتى لو ما عندك سالفة أحب أسمعك.", "لأنك تخليني أشتاق لأيامنا الحلوة.", "لأنك أحلى جزء من يومي.", "لأنك تخليني أحب اسمك أكثر من أي اسم.", "لأنك الشخص اللي أتمنى ما تفارقه السعادة.", "لأنك تستاهل أحد يتذكرك بكل لحظة حلوة.", "لأنك تخليني أحس إن الحب شيء جميل.", "لأنك حبيبي وصديقي وشخصي المفضل.", "لأنك تخليني أنتظر عيد ميلادك أكثر منك.", "لأنك تستاهل كل سنة تكون أحلى من اللي قبلها.", "لأنك الشخص اللي ودي أكون أول المهنئين له.", "لأنك تخليني أتمنى أوقف الوقت عشان أطول معك.", "لأنك من الأشياء اللي ما أبي الأيام تغيّرها.", "لأنك تخليني أكتب كلام كثير وما أكتفي.", "لأنك تستاهل كل الحب اللي بقلبي.", "لأنك ريان اللي ما يشبهه أحد.", "لأنك تخليني أفرح لفرحتك.", "لأن أحلامك تهمني وأتمنى أشوفها تتحقق.", "لأنك الشخص اللي ودي أشاركه كل مناسباتي.", "لأنك تخليني أحس إن فيه أشياء حلوة تستاهل الانتظار.", "لأنك حتى وأنت بعيد لك مكان كبير بقلبي.", "لأنك ريوني اللي أحب أدلعه.", "لأنك من أجمل الهدايا اللي جابتها لي الحياة.", "لأن كل الأسباب اللي كتبتها ما تكفي أوصف فيها حبي لك.", "لأنك أنت، ولو رجع فيني الوقت ألف مرة باختارك وأحبك ألف مرة"];
+let current = 0;
+function start(){document.getElementById('welcome').classList.add('hidden');document.getElementById('gift').classList.remove('hidden');render();}
+function render(){document.getElementById('num').textContent='السبب رقم '+(current+1);document.getElementById('counter').textContent='السبب '+(current+1)+' من 100';document.getElementById('reason').textContent=reasons[current];document.getElementById('progress').style.width=((current+1))+'%';document.getElementById('prev').disabled=current===0;document.getElementById('next').textContent=current===99?'رسالتك الأخيرة ❤️':'السبب اللي بعده 💗';}
+function move(dir){if(dir===1&&current===99){document.getElementById('gift').classList.add('hidden');document.getElementById('ending').classList.remove('hidden');return;}current=Math.max(0,Math.min(99,current+dir));render();}
+function restart(){current=0;document.getElementById('ending').classList.add('hidden');document.getElementById('gift').classList.remove('hidden');render();}
+</script>
+</body>
+</html>
